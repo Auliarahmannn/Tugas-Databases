@@ -1,0 +1,103 @@
+C:\laragon\www
+λ my sql -u root -p
+'my' is not recognized as an internal or external command,
+operable program or batch file.
+
+C:\laragon\www
+λ mysql -u root -p
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.30 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> create database dbpos;
+Query OK, 1 row affected (0.04 sec)
+
+mysql>  use dbpos;
+Database changed
+mysql> create table kartu(
+    ->  id int auto_increment primary key,
+    ->  kode varchar(6) unique,
+    ->  nama varchar(30) not null,
+    -> diskon double,
+    ->  iuran double);
+Query OK, 0 rows affected (0.12 sec)
+
+mysql> create table pesanan(
+    ->
+    -> id int not null auto_increment primary key,
+    -> tanggal date,
+    -> total double,
+    -> pelanggan_id int not null references pelanggan(id));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> create table pelanggan(
+    -> id int auto_increment primary key,
+    ->  kode varchar(10) unique,
+    -> nama varchar(45),
+    -> jk char(1),
+    -> tmp_lahir varchar(30),
+    -> tgl_lahir date,
+    -> email varchar(45),
+    ->  kartu_id int not null references kartu(id));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> create table pembayaran(
+    -> id int not null auto_increment primary key,
+    -> nokuitansi varchar(10) unique,
+    ->  tanggal date,
+    -> jumlah double,
+    -> ke int,
+    ->  pesanan_id int not null references pesanan(id));
+Query OK, 0 rows affected (0.09 sec)
+
+mysql> create table jenis_produk(
+    -> id int not null auto_increment primary key,
+    ->  nama varchar(45));
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE produk (
+    -> id INT AUTO_INCREMENT PRIMARY KEY,
+    ->  kode VARCHAR(10) UNIQUE,
+    ->  nama VARCHAR(50) NOT NULL,
+    ->  harga_beli DOUBLE,
+    -> harga_jual DOUBLE,
+    -> stok INT DEFAULT 0,
+    -> jenis_produk_id INT NOT NULL REFERENCES jenis_produk(id),
+    -> vendor_id INT REFERENCES vendor(id) );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE pesanan_items (
+    -> id INT AUTO_INCREMENT PRIMARY KEY,
+    -> pesanan_id INT NOT NULL REFERENCES pesanan(id),
+    -> produk_id INT NOT NULL REFERENCES produk(id),
+    -> jumlah INT NOT NULL,
+    -> harga DOUBLE NOT NULL,
+    -> subtotal DOUBLE );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> CREATE TABLE vendor (
+    -> id INT AUTO_INCREMENT PRIMARY KEY,
+    -> kode VARCHAR(10) UNIQUE,
+    -> nama VARCHAR(50) NOT NULL,
+    -> alamat VARCHAR(100),
+    -> telepon VARCHAR(20),
+    -> email VARCHAR(50) );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> CREATE TABLE pembelian (
+    -> id INT AUTO_INCREMENT PRIMARY KEY,
+    -> tanggal DATE,
+    -> total DOUBLE,
+    -> vendor_id INT NOT NULL REFERENCES vendor(id) );
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> ^A
