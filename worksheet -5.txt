@@ -1,0 +1,126 @@
+ mysql -u root -p
+Enter password:
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.30 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use dbkoperasi;
+Database changed
+mysql> desc produk;
++-----------------+-------------+------+-----+---------+----------------+
+| Field           | Type        | Null | Key | Default | Extra          |
++-----------------+-------------+------+-----+---------+----------------+
+| id              | int         | NO   | PRI | NULL    | auto_increment |
+| kode            | varchar(10) | YES  | UNI | NULL    |                |
+| nama            | varchar(45) | YES  |     | NULL    |                |
+| harga_beli      | double      | YES  |     | NULL    |                |
+| harga_jual      | double      | YES  |     | NULL    |                |
+| stok            | int         | YES  |     | NULL    |                |
+| min_stok        | int         | YES  |     | NULL    |                |
+| jenis_produk_id | int         | NO   | MUL | NULL    |                |
++-----------------+-------------+------+-----+---------+----------------+
+8 rows in set (0.05 sec)
+
+mysql> CREATE VIEW pesanan_pelanggan_kartu AS SELECT pesanan.id, pesanan.tanggal, pesanan.total,        pelanggan.kode, pelanggan.nama,        kartu.nama AS nama_kartu, kartu.diskon FROM pesanan INNER JOIN pelanggan ON pesanan.pelanggan_id = pelanggan.id INNER JOIN kartu ON pelanggan.kartu_id = kartu.id;  SELECT * FROM pesanan_pelanggan_kartu;
+Query OK, 0 rows affected (0.07 sec)
+
++----+------------+---------+------+---------------+---------------+--------+
+| id | tanggal    | total   | kode | nama          | nama_kartu    | diskon |
++----+------------+---------+------+---------------+---------------+--------+
+|  1 | 2015-11-04 | 9720000 | C001 | Agung Sedayu  | Gold Utama    |   0.05 |
+|  2 | 2015-11-04 |   17500 | C003 | Sekar Mirah   | Gold Utama    |   0.05 |
+|  3 | 2015-11-04 |       0 | C006 | Gayatri Dwi   | Gold Utama    |   0.05 |
+|  4 | 2015-11-04 |       0 | C007 | Dewi Gyat     | Gold Utama    |   0.05 |
+|  5 | 2015-11-04 |       0 | C010 | Cassanndra    | Gold Utama    |   0.05 |
+|  6 | 2015-11-04 |       0 | C002 | Pandan Wangi  | Platinum Jaya |    0.1 |
+|  7 | 2015-11-04 |       0 | C005 | Pradabashu    | Platinum Jaya |    0.1 |
+|  8 | 2015-11-04 |       0 | C004 | Swandaru Geni | Non Member    |      0 |
+|  9 | 2015-11-04 |       0 | C008 | Andre Haru    | Non Member    |      0 |
+| 10 | 2015-11-04 |       0 | C009 | Ahmad Hasan   | Non Member    |      0 |
++----+------------+---------+------+---------------+---------------+--------+
+10 rows in set (0.00 sec)
+
+mysql> CREATE VIEW pesanan_pelanggan_kartu AS SELECT pesanan.id, pesanan.tanggal, pesanan.total,        pelanggan.kode, pelanggan.nama,        kartu.nama AS nama_kartu, kartu.diskon FROM pesanan INNER JOIN pelanggan ON pesanan.pelanggan_id = pelanggan.id INNER JOIN kartu ON pelanggan.kartu_id = kartu.id;  SELECT * FROM pesanan_pelanggan_kartu;
+ERROR 1050 (42S01): Table 'pesanan_pelanggan_kartu' already exists
++----+------------+---------+------+---------------+---------------+--------+
+| id | tanggal    | total   | kode | nama          | nama_kartu    | diskon |
++----+------------+---------+------+---------------+---------------+--------+
+|  1 | 2015-11-04 | 9720000 | C001 | Agung Sedayu  | Gold Utama    |   0.05 |
+|  2 | 2015-11-04 |   17500 | C003 | Sekar Mirah   | Gold Utama    |   0.05 |
+|  3 | 2015-11-04 |       0 | C006 | Gayatri Dwi   | Gold Utama    |   0.05 |
+|  4 | 2015-11-04 |       0 | C007 | Dewi Gyat     | Gold Utama    |   0.05 |
+|  5 | 2015-11-04 |       0 | C010 | Cassanndra    | Gold Utama    |   0.05 |
+|  6 | 2015-11-04 |       0 | C002 | Pandan Wangi  | Platinum Jaya |    0.1 |
+|  7 | 2015-11-04 |       0 | C005 | Pradabashu    | Platinum Jaya |    0.1 |
+|  8 | 2015-11-04 |       0 | C004 | Swandaru Geni | Non Member    |      0 |
+|  9 | 2015-11-04 |       0 | C008 | Andre Haru    | Non Member    |      0 |
+| 10 | 2015-11-04 |       0 | C009 | Ahmad Hasan   | Non Member    |      0 |
++----+------------+---------+------+---------------+---------------+--------+
+10 rows in set (0.00 sec)
+
+mysql> CREATE VIEW pembelian_produk_vendor AS SELECT pembelian.id, pembelian.tanggal, pembelian.nomor,        pembelian.jumlah, pembelian.harga,        produk.nama AS nama_produk,        vendor.nama AS nama_vendor,        vendor.kontak FROM pembelian INNER JOIN produk ON pembelian.produk_id = produk.id INNER JOIN vendor ON pembelian.vendor_id = vendor.id;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> CREATE VIEW pesanan_pelanggan_produk AS SELECT pesanan.id, pesanan.tanggal, pesanan.total,        pelanggan.nama AS nama_pelanggan,        produk.kode, produk.nama AS nama_produk,        pesanan_items.qty, produk.harga_jual FROM pesanan INNER JOIN pelanggan ON pesanan.pelanggan_id = pelanggan.id INNER JOIN pesanan_items ON pesanan.id = pesanan_items.pesanan_id INNER JOIN produk ON pesanan_items.produk_id = produk.id INNER JOIN jenis_produk ON produk.jenis_produk_id = jenis_produk.id;
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> SELECT * FROM pesanan_pelanggan_produk;
++----+------------+---------+----------------+------+------------------+------+------------+
+| id | tanggal    | total   | nama_pelanggan | kode | nama_produk      | qty  | harga_jual |
++----+------------+---------+----------------+------+------------------+------+------------+
+|  1 | 2015-11-04 | 9720000 | Agung Sedayu   | TV01 | Televisi 21 inch |    1 |    5040000 |
+|  1 | 2015-11-04 | 9720000 | Agung Sedayu   | K001 | Kulkas 2 pintu   |    1 |    4680000 |
+|  2 | 2015-11-04 |   17500 | Sekar Mirah    | TK01 | Teh Kotak        |    5 |       3500 |
+|  3 | 2015-11-04 |       0 | Gayatri Dwi    | TK01 | Teh Kotak        |   10 |       3500 |
+|  3 | 2015-11-04 |       0 | Gayatri Dwi    | TV01 | Televisi 21 inch |    1 |    5040000 |
+|  5 | 2015-11-04 |       0 | Cassanndra     | TK01 | Teh Kotak        |   10 |       3500 |
+|  6 | 2015-11-04 |       0 | Pandan Wangi   | TK01 | Teh Kotak        |   20 |       3500 |
++----+------------+---------+----------------+------+------------------+------+------------+
+7 rows in set (0.01 sec)
+
+mysql> SELECT * FROM pesanan pembelian_produk_vendor;
++----+------------+---------+--------------+
+| id | tanggal    | total   | pelanggan_id |
++----+------------+---------+--------------+
+|  1 | 2015-11-04 | 9720000 |            1 |
+|  2 | 2015-11-04 |   17500 |            3 |
+|  3 | 2015-11-04 |       0 |            6 |
+|  4 | 2015-11-04 |       0 |            7 |
+|  5 | 2015-11-04 |       0 |           10 |
+|  6 | 2015-11-04 |       0 |            2 |
+|  7 | 2015-11-04 |       0 |            5 |
+|  8 | 2015-11-04 |       0 |            4 |
+|  9 | 2015-11-04 |       0 |            8 |
+| 10 | 2015-11-04 |       0 |            9 |
++----+------------+---------+--------------+
+10 rows in set (0.00 sec)
+
+mysql> START TRANSACTION;  INSERT INTO produk (kode, nama, harga_beli, harga_jual, stok, min_stok, jenis_produk_id) VALUES ('P100','Speaker',200000,250000,10,2,1),        ('P101','Mouse',50000,75000,30,5,5),        ('P102','Keyboard',100000,150000,20,5,5);  UPDATE produk SET stok = 40 WHERE kode = 'PRD001';  SAVEPOINT sebelum_hapus_pembayaran;  DELETE FROM pembayaran WHERE id = 5;  ROLLBACK TO SAVEPOINT sebelum_hapus_pembayaran;  UPDATE kartu SET iuran = 50000 WHERE id = 2;  COMMIT;
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.01 sec)
+Rows matched: 0  Changed: 0  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 0 rows affected (0.01 sec)
+
+Query OK, 0 rows affected (0.00 sec)
+
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+Query OK, 0 rows affected (0.00 sec)
+
+mysql>
